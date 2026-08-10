@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AboutSection } from "@/components/sections/about-section";
+import { CertificatesSection } from "@/components/sections/certificates-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <HeroSection projects={projects} />
       <SkillsSection />
       <AboutSection />
+      <CertificatesSection />
       <ProjectsSection
         activeFilter={activeFilter}
         onFilterChange={setActiveFilter}
