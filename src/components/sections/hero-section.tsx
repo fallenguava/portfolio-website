@@ -1,132 +1,150 @@
 import Image from "next/image";
-import { Download, MessageCircle, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ScrollReveal } from "@/components/scroll-reveal";
-import { personalInfo } from "@/lib/data";
-import type { Project } from "@/lib/data";
+import { ArrowDownToLine } from "lucide-react";
+import { Container } from "@/components/shared/container";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { personalInfo, projects, socialLinks } from "@/content";
+import { icons } from "@/lib/icons";
 
-interface HeroSectionProps {
-  projects: Project[];
-}
+const facts = [
+  { value: `${projects.length}+`, label: "projects built" },
+  {
+    value: `${projects.filter((p) => p.liveUrl).length}`,
+    label: "products live",
+  },
+  { value: personalInfo.experienceLabel, label: "professional experience" },
+];
 
-export function HeroSection({ projects }: HeroSectionProps) {
-  const featuredStats = [
-    {
-      label: "Projects",
-      value: `${projects.length}+`,
-    },
-    {
-      label: "Experience",
-      value: "1+ year",
-    },
-    {
-      label: "Infra Builds",
-      value: `${projects.filter((p) => p.category === "Infrastructure").length}`,
-    },
-  ];
+const heroSocials = socialLinks.filter((link) =>
+  ["GitHub", "LinkedIn", "Email"].includes(link.name),
+);
 
+const nameLines = personalInfo.name.split(" ");
+
+// Keep the last word of the headline on one line ("end-to-end" must not split at a hyphen).
+const headlineWords = personalInfo.headline.split(" ");
+const headlineLast = headlineWords.pop();
+
+export function HeroSection() {
   return (
-    <section id="home" className="relative scroll-mt-20 overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-blue-500/5 via-transparent to-transparent" />
-      <div className="pointer-events-none absolute left-1/2 top-20 h-120 w-120 -translate-x-1/2 rounded-full bg-blue-500/10 blur-3xl" />
+    <section
+      id="home"
+      className="relative isolate scroll-mt-20 overflow-hidden"
+    >
+      {/* A single soft light behind the portrait. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-0 -z-10 h-160 w-160 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--primary)_14%,transparent),transparent)] lg:right-0"
+      />
 
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
-        <div className="flex flex-col-reverse items-center gap-12 lg:flex-row lg:items-start lg:justify-between">
-          <div className="flex-1 text-center lg:text-left">
-            <ScrollReveal delay={0.1}>
-              <div className="mb-5 inline-flex items-center rounded-full border border-blue-500/25 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-300">
-                Open to full-time opportunities
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.15}>
-              <h1 className="mb-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                {personalInfo.greeting}
-              </h1>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.2}>
-              <p className="mb-6 text-xl font-medium text-blue-500 sm:text-2xl">
-                {personalInfo.tagline}
+      <Container className="flex flex-col pb-10 pt-10 sm:pt-16 lg:min-h-[calc(100svh-4.5rem)] lg:pb-10 lg:pt-14">
+        <div className="grid items-center gap-8 sm:gap-10 lg:flex-1 lg:grid-cols-12">
+          <div className="order-2 lg:order-1 lg:col-span-7">
+            <ScrollReveal immediate delay={0.05}>
+              <p className="mb-5 text-sm font-medium text-muted-foreground sm:text-base">
+                {personalInfo.role}
               </p>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.3}>
-              <p className="mx-auto mb-9 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
+            <ScrollReveal immediate delay={0.12}>
+              <h1 className="font-display text-[clamp(3.25rem,min(8.4vw,15svh),7.25rem)] font-light leading-[0.92] tracking-[-0.045em] text-foreground">
+                {nameLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h1>
+            </ScrollReveal>
+
+            <ScrollReveal immediate delay={0.2}>
+              <p className="mt-7 max-w-[30ch] font-display text-xl font-normal leading-snug tracking-tight text-foreground/85 sm:text-2xl">
+                {headlineWords.join(" ")}{" "}
+                <span className="whitespace-nowrap">{headlineLast}</span>
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal immediate delay={0.26}>
+              <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-muted-foreground">
                 {personalInfo.bio}
               </p>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.4}>
-              <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-blue-500 text-white shadow-lg shadow-blue-500/20 hover:bg-blue-600"
+            <ScrollReveal immediate delay={0.32}>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href={personalInfo.cvUrl}
+                  download
+                  className="inline-flex h-12 items-center gap-2.5 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-colors hover:bg-foreground/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  <a href={personalInfo.cvUrl} download>
-                    <Download className="mr-2 h-4 w-4" />
-                    Download CV
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-amber-500 text-amber-500 hover:bg-amber-500 hover:text-white"
+                  <ArrowDownToLine className="h-4 w-4" aria-hidden />
+                  Download CV
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex h-12 items-center rounded-full border border-foreground/15 px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  <a href="#contact">
-                    <MessageCircle className="mr-2 h-4 w-4" />
-                    Contact Me
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="ghost"
-                  className="text-muted-foreground hover:text-blue-500"
-                >
-                  <a href="#about">
-                    <User className="mr-2 h-4 w-4" />
-                    About Me
-                  </a>
-                </Button>
-              </div>
-            </ScrollReveal>
+                  Get in touch
+                </a>
 
-            <ScrollReveal delay={0.5}>
-              <div className="mt-8 grid max-w-xl grid-cols-3 gap-3 sm:gap-4 lg:mx-0">
-                {featuredStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-xl border border-border/60 bg-card/75 px-3 py-3 text-left shadow-sm backdrop-blur-sm"
-                  >
-                    <p className="text-lg font-bold text-foreground sm:text-xl">
-                      {stat.value}
-                    </p>
-                    <p className="text-xs font-medium text-muted-foreground">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
+                <span
+                  aria-hidden
+                  className="mx-2 hidden h-6 w-px bg-border sm:block"
+                />
+
+                <div className="flex items-center gap-1">
+                  {heroSocials.map((link) => {
+                    const Icon = icons[link.icon];
+                    return (
+                      <a
+                        key={link.name}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={link.name}
+                        title={link.label}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <Icon className="h-[18px] w-[18px]" />
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             </ScrollReveal>
           </div>
 
-          <ScrollReveal delay={0.2} direction="right">
-            <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-full border-4 border-blue-500/20 shadow-xl shadow-blue-500/10 sm:h-64 sm:w-64 lg:h-72 lg:w-72">
-              <Image
-                src="/images/portrait.jpg"
-                alt="Winanda Hartadi"
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 288px"
-              />
-            </div>
+          <ScrollReveal
+            immediate
+            delay={0.1}
+            className="order-1 lg:order-2 lg:col-span-5"
+          >
+            <figure className="w-28 rounded-[1.6rem] border border-foreground/10 bg-card/60 p-1.5 shadow-[0_30px_80px_-40px_color-mix(in_oklch,var(--foreground)_45%,transparent)] backdrop-blur-sm sm:w-40 sm:p-2 lg:ml-auto lg:w-full lg:max-w-sm lg:rounded-[2rem] lg:p-2.5">
+              <div className="relative aspect-4/5 overflow-hidden rounded-[1.2rem] bg-muted lg:rounded-[1.55rem]">
+                <Image
+                  src={personalInfo.portrait}
+                  alt={personalInfo.name}
+                  fill
+                  priority
+                  className="object-cover object-top"
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 160px, 384px"
+                />
+              </div>
+            </figure>
           </ScrollReveal>
         </div>
-      </div>
+
+        <ScrollReveal immediate delay={0.4}>
+          <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-3 border-t border-border/80 pt-6 text-sm lg:mt-16">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex items-baseline gap-2">
+                <dt className="order-2 text-muted-foreground">{fact.label}</dt>
+                <dd className="order-1 font-display text-base font-semibold tabular-nums text-foreground">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </ScrollReveal>
+      </Container>
     </section>
   );
 }

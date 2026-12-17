@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
 import { Analytics } from "@vercel/analytics/next";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { ThemeProvider } from "@/components/layout/theme-provider";
+import { siteConfig } from "@/content";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -17,38 +18,36 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   icons: {
     icon: "/icon.svg",
   },
   title: {
-    default: "Winanda Hartadi | Fullstack Developer",
-    template: "%s | Winanda Hartadi",
+    default: siteConfig.title,
+    template: siteConfig.titleTemplate,
   },
-  description:
-    "A Computer Science student at BINUS University passionate about creating innovative, user-friendly applications that bridge the gap between technology and everyday life.",
+  description: siteConfig.description,
   openGraph: {
-    title: "Winanda Hartadi | Fullstack Developer",
-    description:
-      "A Computer Science student at BINUS University passionate about creating innovative, user-friendly applications.",
-    url: "https://winandahartadi.cloud",
-    siteName: "Winanda Hartadi Portfolio",
+    title: siteConfig.title,
+    description: siteConfig.shortDescription,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/images/portrait.jpg",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "Winanda Hartadi | Fullstack Developer",
+        alt: siteConfig.title,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Winanda Hartadi | Fullstack Developer",
-    description:
-      "A Computer Science student at BINUS University passionate about creating innovative, user-friendly applications.",
-    images: ["/images/portrait.jpg"],
+    title: siteConfig.title,
+    description: siteConfig.shortDescription,
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
