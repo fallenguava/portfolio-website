@@ -1,17 +1,19 @@
-import { ScrollReveal } from "@/components/scroll-reveal";
-import { SkillsMarquee } from "@/components/skills-marquee";
+import { Container } from "@/components/shared/container";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { SkillsMarquee } from "@/components/skills/skills-marquee";
+import { sectionCopy } from "@/content";
 
 export function SkillsSection() {
   return (
     <section className="border-y border-border/40 bg-muted/30 py-8">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Container>
         <ScrollReveal>
           <p className="mb-4 text-center text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Technologies I Work With
+            {sectionCopy.skills.label}
           </p>
         </ScrollReveal>
         <SkillsMarquee />
-      </div>
+      </Container>
     </section>
   );
 }
